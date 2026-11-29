@@ -1,5 +1,5 @@
 model,avg_abs_error
-mae_04,10.94
-mae_blend,11.77
-mae_09,12.82
-mae_10,13.27
+mae_04,10.83
+mae_blend,11.8
+mae_09,12.77
+mae_10,13.44
