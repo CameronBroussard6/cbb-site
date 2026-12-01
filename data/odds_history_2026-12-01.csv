@@ -1,59 +1,111 @@
-run_time,game_id,away_team,home_team,market_total,market_spread_home
-2026-11-30T11:59:08,401906870,Texas Longhorns,Louisville Cardinals,160.5,-2.5
-2026-11-30T11:59:08,401906775,Duke Blue Devils,Florida Gators,158.5,-4.5
-2026-11-30T11:59:08,401912712,Arkansas Razorbacks,North Carolina Tar Heels,152.5,-1.5
-2026-11-30T17:04:11,401906870,Texas Longhorns,Louisville Cardinals,160.5,-2.5
-2026-11-30T17:04:11,401906775,Duke Blue Devils,Florida Gators,158.5,-4.5
-2026-11-30T17:04:11,401912712,Arkansas Razorbacks,North Carolina Tar Heels,152.5,-1.5
-2026-11-30T21:43:22,401920683,Columbia Lions,St. John's Red Storm,154,-28.5
-2026-11-30T21:43:22,401906854,Florida State Seminoles,Tennessee Volunteers,149.5,-5.5
-2026-11-30T21:43:22,401909710,Pittsburgh Panthers,Missouri Tigers,151.25,-7.5
-2026-11-30T21:43:22,401909790,Northern Iowa Panthers,Kansas Jayhawks,158.25,-31
-2026-11-30T21:43:22,401921873,Rutgers Scarlet Knights,Indiana Hoosiers,156.75,-11.5
-2026-11-30T21:43:22,401906870,Texas Longhorns,Louisville Cardinals,161.75,-4.75
-2026-11-30T21:43:22,401909744,LSU New Orleans Privateers,Arizona Wildcats,161.5,-36
-2026-11-30T21:43:22,401909731,Wake Forest Demon Deacons,LSU Tigers,155,-10.5
-2026-11-30T21:43:22,401920383,Ole Miss Rebels,Virginia Tech Hokies,149.25,-1.5
-2026-11-30T21:43:22,401906775,Duke Blue Devils,Florida Gators,153,-3.75
-2026-11-30T21:43:22,401921875,Oregon Ducks,UCLA Bruins,147,-12
-2026-11-30T21:43:22,401917906,Southern Indiana Screaming Eagles,West Georgia Wolves,149,-2.5
-2026-11-30T21:43:22,401906785,Boston College Eagles,Georgia Bulldogs,149.5,-8.5
-2026-11-30T21:43:22,401911819,UNC Greensboro Spartans,VMI Keydets,149,-3.5
-2026-11-30T21:43:22,401921778,Villanova Wildcats,Temple Owls,146.75,9.5
-2026-11-30T21:43:22,401929390,Mercer Bears,Georgia State Panthers,154.25,-3.25
-2026-11-30T21:43:22,401926822,Drexel Dragons,Old Dominion Monarchs,130.75,-5.5
-2026-11-30T21:43:22,401926784,Little Rock Trojans,Jacksonville State Gamecocks,146.5,-4
-2026-11-30T21:43:22,401926114,Furman Paladins,Troy Trojans,146.25,2.75
-2026-11-30T21:43:22,401925814,Wofford Terriers,La Salle Explorers,154.25,-5
-2026-11-30T21:43:22,401921874,Iowa Hawkeyes,Purdue Boilermakers,134.5,-1.5
-2026-11-30T21:43:22,401920978,Alabama A&M Bulldogs,Chattanooga Mocs,146,-12
-2026-11-30T21:43:22,401920880,Jacksonville Dolphins,UCF Knights,152.5,-20.5
-2026-11-30T21:43:22,401919830,Mercyhurst Lakers,West Virginia Mountaineers,132.5,-31.5
-2026-11-30T21:43:22,401918962,South Carolina Gamecocks,NC State Wolfpack,149,-8.5
-2026-11-30T21:43:22,401918077,Auburn Tigers,Clemson Tigers,148.5,3.5
-2026-11-30T21:43:22,401917178,UAlbany Great Danes,Penn State Nittany Lions,151.5,-20.5
-2026-11-30T21:43:22,401911382,The Citadel Bulldogs,Charleston Southern Buccaneers,149.75,-4.25
-2026-11-30T21:43:22,401911313,Brown Bears,Rhode Island Rams,140,-12
-2026-11-30T21:43:22,401911243,Richmond Spiders,East Carolina Pirates,149.5,2.5
-2026-11-30T21:43:22,401911213,SE Louisiana Lions,George Washington Revolutionaries,145,-20.5
-2026-11-30T21:43:22,401911203,Boston University Terriers,Fordham Rams,143,-8.5
-2026-11-30T21:43:22,401909537,Stonehill Skyhawks,Providence Friars,143.25,-32.25
-2026-11-30T21:43:22,401927343,New Haven Chargers,Delaware State Hornets,129.25,-1.5
-2026-11-30T21:43:22,401926219,Tennessee Tech Golden Eagles,Middle Tennessee Blue Raiders,164,2.5
-2026-11-30T21:43:22,401920762,Belmont Bruins,Western Kentucky Hilltoppers,152,-8.5
-2026-11-30T21:43:22,401912712,Arkansas Razorbacks,North Carolina Tar Heels,153,1
-2026-11-30T21:43:22,401909528,Wagner Seahawks,Marquette Golden Eagles,137.25,-36.75
-2026-11-30T21:43:22,401925734,Mississippi Valley State Delta Devils,Michigan Wolverines,162.25,-44.25
-2026-11-30T21:43:22,401925689,Alcorn State Braves,Iowa State Cyclones,151,-42.75
-2026-11-30T21:43:22,401918973,Stephen F. Austin Lumberjacks,SMU Mustangs,150.75,-13
-2026-11-30T21:43:22,401917969,Pepperdine Waves,Abilene Christian Wildcats,153,5
-2026-11-30T21:43:22,401909507,North Alabama Lions,DePaul Blue Demons,138.5,-23.5
-2026-11-30T21:43:22,401929177,UT Arlington Mavericks,Colorado State Rams,152.5,-13.5
-2026-11-30T21:43:22,401921876,Wisconsin Badgers,Northwestern Wildcats,138,6.5
-2026-11-30T21:43:22,401911525,Portland Pilots,UC Davis Aggies,150,-3.5
-2026-11-30T21:43:22,401911339,Denver Pioneers,Air Force Falcons,161,-2.5
-2026-11-30T21:43:22,401909764,UTEP Miners,Colorado Buffaloes,143,-7.5
-2026-11-30T21:43:22,401906808,Syracuse Orange,Oklahoma Sooners,148.25,-5.5
-2026-11-30T21:43:22,401917555,Hawai'i Rainbow Warriors,San Diego Toreros,141,-6.5
-2026-11-30T21:43:22,401917554,Hofstra Pride,Saint Mary's Gaels,143,-23
-2026-11-30T21:43:22,401917553,Norfolk State Spartans,Seattle U Redhawks,139,-22
+run_time,game_id,away_team,home_team,market_total,market_spread_home,consensus_v
+2026-11-30T11:59:08,401906870,Texas Longhorns,Louisville Cardinals,160.5,-2.5,NA
+2026-11-30T11:59:08,401906775,Duke Blue Devils,Florida Gators,158.5,-4.5,NA
+2026-11-30T11:59:08,401912712,Arkansas Razorbacks,North Carolina Tar Heels,152.5,-1.5,NA
+2026-11-30T17:04:11,401906870,Texas Longhorns,Louisville Cardinals,160.5,-2.5,NA
+2026-11-30T17:04:11,401906775,Duke Blue Devils,Florida Gators,158.5,-4.5,NA
+2026-11-30T17:04:11,401912712,Arkansas Razorbacks,North Carolina Tar Heels,152.5,-1.5,NA
+2026-11-30T21:43:22,401920683,Columbia Lions,St. John's Red Storm,154,-28.5,NA
+2026-11-30T21:43:22,401906854,Florida State Seminoles,Tennessee Volunteers,149.5,-5.5,NA
+2026-11-30T21:43:22,401909710,Pittsburgh Panthers,Missouri Tigers,151.25,-7.5,NA
+2026-11-30T21:43:22,401909790,Northern Iowa Panthers,Kansas Jayhawks,158.25,-31,NA
+2026-11-30T21:43:22,401921873,Rutgers Scarlet Knights,Indiana Hoosiers,156.75,-11.5,NA
+2026-11-30T21:43:22,401906870,Texas Longhorns,Louisville Cardinals,161.75,-4.75,NA
+2026-11-30T21:43:22,401909744,LSU New Orleans Privateers,Arizona Wildcats,161.5,-36,NA
+2026-11-30T21:43:22,401909731,Wake Forest Demon Deacons,LSU Tigers,155,-10.5,NA
+2026-11-30T21:43:22,401920383,Ole Miss Rebels,Virginia Tech Hokies,149.25,-1.5,NA
+2026-11-30T21:43:22,401906775,Duke Blue Devils,Florida Gators,153,-3.75,NA
+2026-11-30T21:43:22,401921875,Oregon Ducks,UCLA Bruins,147,-12,NA
+2026-11-30T21:43:22,401917906,Southern Indiana Screaming Eagles,West Georgia Wolves,149,-2.5,NA
+2026-11-30T21:43:22,401906785,Boston College Eagles,Georgia Bulldogs,149.5,-8.5,NA
+2026-11-30T21:43:22,401911819,UNC Greensboro Spartans,VMI Keydets,149,-3.5,NA
+2026-11-30T21:43:22,401921778,Villanova Wildcats,Temple Owls,146.75,9.5,NA
+2026-11-30T21:43:22,401929390,Mercer Bears,Georgia State Panthers,154.25,-3.25,NA
+2026-11-30T21:43:22,401926822,Drexel Dragons,Old Dominion Monarchs,130.75,-5.5,NA
+2026-11-30T21:43:22,401926784,Little Rock Trojans,Jacksonville State Gamecocks,146.5,-4,NA
+2026-11-30T21:43:22,401926114,Furman Paladins,Troy Trojans,146.25,2.75,NA
+2026-11-30T21:43:22,401925814,Wofford Terriers,La Salle Explorers,154.25,-5,NA
+2026-11-30T21:43:22,401921874,Iowa Hawkeyes,Purdue Boilermakers,134.5,-1.5,NA
+2026-11-30T21:43:22,401920978,Alabama A&M Bulldogs,Chattanooga Mocs,146,-12,NA
+2026-11-30T21:43:22,401920880,Jacksonville Dolphins,UCF Knights,152.5,-20.5,NA
+2026-11-30T21:43:22,401919830,Mercyhurst Lakers,West Virginia Mountaineers,132.5,-31.5,NA
+2026-11-30T21:43:22,401918962,South Carolina Gamecocks,NC State Wolfpack,149,-8.5,NA
+2026-11-30T21:43:22,401918077,Auburn Tigers,Clemson Tigers,148.5,3.5,NA
+2026-11-30T21:43:22,401917178,UAlbany Great Danes,Penn State Nittany Lions,151.5,-20.5,NA
+2026-11-30T21:43:22,401911382,The Citadel Bulldogs,Charleston Southern Buccaneers,149.75,-4.25,NA
+2026-11-30T21:43:22,401911313,Brown Bears,Rhode Island Rams,140,-12,NA
+2026-11-30T21:43:22,401911243,Richmond Spiders,East Carolina Pirates,149.5,2.5,NA
+2026-11-30T21:43:22,401911213,SE Louisiana Lions,George Washington Revolutionaries,145,-20.5,NA
+2026-11-30T21:43:22,401911203,Boston University Terriers,Fordham Rams,143,-8.5,NA
+2026-11-30T21:43:22,401909537,Stonehill Skyhawks,Providence Friars,143.25,-32.25,NA
+2026-11-30T21:43:22,401927343,New Haven Chargers,Delaware State Hornets,129.25,-1.5,NA
+2026-11-30T21:43:22,401926219,Tennessee Tech Golden Eagles,Middle Tennessee Blue Raiders,164,2.5,NA
+2026-11-30T21:43:22,401920762,Belmont Bruins,Western Kentucky Hilltoppers,152,-8.5,NA
+2026-11-30T21:43:22,401912712,Arkansas Razorbacks,North Carolina Tar Heels,153,1,NA
+2026-11-30T21:43:22,401909528,Wagner Seahawks,Marquette Golden Eagles,137.25,-36.75,NA
+2026-11-30T21:43:22,401925734,Mississippi Valley State Delta Devils,Michigan Wolverines,162.25,-44.25,NA
+2026-11-30T21:43:22,401925689,Alcorn State Braves,Iowa State Cyclones,151,-42.75,NA
+2026-11-30T21:43:22,401918973,Stephen F. Austin Lumberjacks,SMU Mustangs,150.75,-13,NA
+2026-11-30T21:43:22,401917969,Pepperdine Waves,Abilene Christian Wildcats,153,5,NA
+2026-11-30T21:43:22,401909507,North Alabama Lions,DePaul Blue Demons,138.5,-23.5,NA
+2026-11-30T21:43:22,401929177,UT Arlington Mavericks,Colorado State Rams,152.5,-13.5,NA
+2026-11-30T21:43:22,401921876,Wisconsin Badgers,Northwestern Wildcats,138,6.5,NA
+2026-11-30T21:43:22,401911525,Portland Pilots,UC Davis Aggies,150,-3.5,NA
+2026-11-30T21:43:22,401911339,Denver Pioneers,Air Force Falcons,161,-2.5,NA
+2026-11-30T21:43:22,401909764,UTEP Miners,Colorado Buffaloes,143,-7.5,NA
+2026-11-30T21:43:22,401906808,Syracuse Orange,Oklahoma Sooners,148.25,-5.5,NA
+2026-11-30T21:43:22,401917555,Hawai'i Rainbow Warriors,San Diego Toreros,141,-6.5,NA
+2026-11-30T21:43:22,401917554,Hofstra Pride,Saint Mary's Gaels,143,-23,NA
+2026-11-30T21:43:22,401917553,Norfolk State Spartans,Seattle U Redhawks,139,-22,NA
+2026-12-01T11:50:34,401920683,Columbia Lions,St. John's Red Storm,155.75,-27,2
+2026-12-01T11:50:34,401906854,Florida State Seminoles,Tennessee Volunteers,150.5,-5.5,2
+2026-12-01T11:50:34,401909710,Pittsburgh Panthers,Missouri Tigers,150.5,-7.5,2
+2026-12-01T11:50:34,401909790,Northern Iowa Panthers,Kansas Jayhawks,157.5,-28.5,2
+2026-12-01T11:50:34,401921873,Rutgers Scarlet Knights,Indiana Hoosiers,157.5,-11.5,2
+2026-12-01T11:50:34,401906870,Texas Longhorns,Louisville Cardinals,160,-4.75,2
+2026-12-01T11:50:34,401909744,LSU New Orleans Privateers,Arizona Wildcats,159.5,-36.5,2
+2026-12-01T11:50:34,401909731,Wake Forest Demon Deacons,LSU Tigers,149.5,-10.5,2
+2026-12-01T11:50:34,401920383,Ole Miss Rebels,Virginia Tech Hokies,146.25,-1.5,2
+2026-12-01T11:50:34,401906775,Duke Blue Devils,Florida Gators,150.5,-3.5,2
+2026-12-01T11:50:34,401921875,Oregon Ducks,UCLA Bruins,146,-11,2
+2026-12-01T11:50:34,401917906,Southern Indiana Screaming Eagles,West Georgia Wolves,152.5,-11.5,2
+2026-12-01T11:50:34,401906785,Boston College Eagles,Georgia Bulldogs,149.25,-8.5,2
+2026-12-01T11:50:34,401911819,UNC Greensboro Spartans,VMI Keydets,148,-3,2
+2026-12-01T11:50:34,401921778,Villanova Wildcats,Temple Owls,146.5,9,2
+2026-12-01T11:50:34,401929390,Mercer Bears,Georgia State Panthers,155.5,-1,2
+2026-12-01T11:50:34,401926822,Drexel Dragons,Old Dominion Monarchs,129.5,-5.5,2
+2026-12-01T11:50:34,401926784,Little Rock Trojans,Jacksonville State Gamecocks,143.75,-3.5,2
+2026-12-01T11:50:34,401926114,Furman Paladins,Troy Trojans,146,3.75,2
+2026-12-01T11:50:34,401925814,Wofford Terriers,La Salle Explorers,155,-4.75,2
+2026-12-01T11:50:34,401925734,Mississippi Valley State Delta Devils,Michigan Wolverines,159.5,-39.5,2
+2026-12-01T11:50:34,401921874,Iowa Hawkeyes,Purdue Boilermakers,133.5,-2,2
+2026-12-01T11:50:34,401920978,Alabama A&M Bulldogs,Chattanooga Mocs,143.5,-11.5,2
+2026-12-01T11:50:34,401920880,Jacksonville Dolphins,UCF Knights,151,-19.5,2
+2026-12-01T11:50:34,401919830,Mercyhurst Lakers,West Virginia Mountaineers,130.5,-29,2
+2026-12-01T11:50:34,401918962,South Carolina Gamecocks,NC State Wolfpack,147.5,-7.75,2
+2026-12-01T11:50:34,401918077,Auburn Tigers,Clemson Tigers,148.5,3.5,2
+2026-12-01T11:50:34,401917178,UAlbany Great Danes,Penn State Nittany Lions,152.5,-18.5,2
+2026-12-01T11:50:34,401911382,The Citadel Bulldogs,Charleston Southern Buccaneers,149.5,-4.5,2
+2026-12-01T11:50:34,401911313,Brown Bears,Rhode Island Rams,141.5,-10.5,2
+2026-12-01T11:50:34,401911243,Richmond Spiders,East Carolina Pirates,148.75,2.5,2
+2026-12-01T11:50:34,401911213,SE Louisiana Lions,George Washington Revolutionaries,141.5,-18.5,2
+2026-12-01T11:50:34,401911203,Boston University Terriers,Fordham Rams,144.5,-9.5,2
+2026-12-01T11:50:34,401909537,Stonehill Skyhawks,Providence Friars,143.5,-30.5,2
+2026-12-01T11:50:34,401927343,New Haven Chargers,Delaware State Hornets,129.5,0.5,2
+2026-12-01T11:50:34,401926219,Tennessee Tech Golden Eagles,Middle Tennessee Blue Raiders,163.5,3.5,2
+2026-12-01T11:50:34,401920762,Belmont Bruins,Western Kentucky Hilltoppers,148.5,-7.5,2
+2026-12-01T11:50:34,401912712,Arkansas Razorbacks,North Carolina Tar Heels,152.5,1,2
+2026-12-01T11:50:34,401909528,Wagner Seahawks,Marquette Golden Eagles,135.5,-34.5,2
+2026-12-01T11:50:34,401925689,Alcorn State Braves,Iowa State Cyclones,151.5,-43.5,2
+2026-12-01T11:50:34,401918973,Stephen F. Austin Lumberjacks,SMU Mustangs,150,-11.5,2
+2026-12-01T11:50:34,401917969,Pepperdine Waves,Abilene Christian Wildcats,152,4.5,2
+2026-12-01T11:50:34,401909507,North Alabama Lions,DePaul Blue Demons,136.5,-24.5,2
+2026-12-01T11:50:34,401929177,UT Arlington Mavericks,Colorado State Rams,152.5,-13.5,2
+2026-12-01T11:50:34,401921876,Wisconsin Badgers,Northwestern Wildcats,139.5,6,2
+2026-12-01T11:50:34,401911525,Portland Pilots,UC Davis Aggies,147,-2.5,2
+2026-12-01T11:50:34,401911339,Denver Pioneers,Air Force Falcons,160.5,-3.5,2
+2026-12-01T11:50:34,401909764,UTEP Miners,Colorado Buffaloes,143.5,-8.5,2
+2026-12-01T11:50:34,401906808,Syracuse Orange,Oklahoma Sooners,146.25,-5,2
+2026-12-01T11:50:34,401917555,Hawai'i Rainbow Warriors,San Diego Toreros,140.5,-5.5,2
+2026-12-01T11:50:34,401917554,Hofstra Pride,Saint Mary's Gaels,140.5,-23,2
+2026-12-01T11:50:34,401917553,Norfolk State Spartans,Seattle U Redhawks,138.5,-20.5,2

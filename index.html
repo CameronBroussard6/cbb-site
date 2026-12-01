@@ -124,8 +124,15 @@ header {
 }
 .records {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.rec-bb { border-left: 2px solid #f5c542 !important; }
+.bb-tag { display:inline-block; font-family:var(--mono); font-size:8px; font-weight:700; letter-spacing:0.08em;
+  text-transform:uppercase; padding:2px 6px; border-radius:3px; margin-left:6px; vertical-align:middle; }
+.bb-tag.potd { background:#f5c542; color:#111; }
+.bb-tag.best { background:#1f3a2a; color:#4ade80; border:1px solid #2f5a3f; }
+.bb-tag.mkt  { background:#20242c; color:var(--muted2); border:1px solid var(--border); }
+.bb-note { font-size:11px; color:var(--muted2); padding:2px 4px 10px; line-height:1.5; }
 .rec {
   padding: 6px 16px 12px;
   border-right: 1px solid var(--border);
@@ -561,10 +568,13 @@ main { padding: 14px; }
   .header-logo { width: 88px; height: 88px; }
   .site-title { font-size: 18px; }
   main { padding: 10px; }
-  .records { grid-template-columns: repeat(3, 1fr); }
+  .records { grid-template-columns: repeat(2, 1fr); }
+  .rec { border-bottom: 1px solid var(--border); }
   .rec { padding: 10px 8px; }
   .rec-val { font-size: 15px; }
-  .tab { padding: 9px 8px; font-size: 11px; }
+  .tabs { gap: 4px; }
+  .tab { padding: 8px 3px; font-size: 10px; flex: 1 1 0; }
+  .tab-ct { min-width: 0; margin-left: 3px; padding: 1px 4px; font-size: 9px; }
   .gc-body { grid-template-columns: 82px 1fr; }
   .gc-cell { padding: 7px 7px; }
   .gc-cell-value { font-size: 11px; }
@@ -603,7 +613,7 @@ main { padding: 14px; }
 <div class="records-wrap">
   <div class="records-header">
     <div class="records-header-line"></div>
-    <div class="records-header-label">Records · This Season</div>
+    <div class="records-header-label">Records · Since Dec 1 · Brain v2</div>
     <div class="records-header-line"></div>
   </div>
   <div class="records">
@@ -661,20 +671,35 @@ main { padding: 14px; }
         <span class="rec-row-pct" id="r-sp-all-pct">—</span>
       </div>
     </div>
+    <div class="rec rec-bb">
+      <div class="rec-label">Best Bets</div>
+      <div class="rec-row">
+        <span class="rec-row-label tier-1">★ POTD</span>
+        <span class="rec-row-val tier-1" id="r-bb-potd">—</span>
+        <span class="rec-row-pct tier-1" id="r-bb-potd-pct">—</span>
+      </div>
+      <div class="rec-row">
+        <span class="rec-row-label tier-5">Best Bets</span>
+        <span class="rec-row-val tier-5" id="r-bb-all">—</span>
+        <span class="rec-row-pct tier-5" id="r-bb-all-pct">—</span>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- Tabs -->
 <div class="tabs-wrap">
   <div class="tabs">
-    <div class="tab active" data-tab="gt">Game Totals <span class="tab-ct" id="ct-gt">0</span></div>
+    <div class="tab active" data-tab="bb">★ Best Bets <span class="tab-ct" id="ct-bb">0</span></div>
+    <div class="tab" data-tab="gt">Game Totals <span class="tab-ct" id="ct-gt">0</span></div>
     <div class="tab" data-tab="tt">Team Totals <span class="tab-ct" id="ct-tt">0</span></div>
     <div class="tab" data-tab="sp">Spreads <span class="tab-ct" id="ct-sp">0</span></div>
   </div>
 </div>
 
 <main>
-  <div class="panel active" id="panel-gt"></div>
+  <div class="panel active" id="panel-bb"></div>
+  <div class="panel" id="panel-gt"></div>
   <div class="panel" id="panel-tt"></div>
   <div class="panel" id="panel-sp"></div>
 </main>
@@ -795,6 +820,11 @@ function seasonStartStr() {
   return `${m >= 7 ? y : y - 1}-07-01`;
 }
 
+// Brain v2 went live Dec 1 2026: records restart from that date
+const RECORD_START = '2026-12-01';
+function recordCutoff() { const s = seasonStartStr(); return s > RECORD_START ? s : RECORD_START; }
+function isTrue(v) { return String(v == null ? '' : v).trim().toUpperCase() === 'TRUE'; }
+
 function fmtRec(w, l) { return (w+l===0) ? '—' : `${w}/${w+l}`; }
 function pct(w, l)     { return (w+l===0) ? '—' : `${Math.round(w/(w+l)*100)}%`; }
 
@@ -812,14 +842,20 @@ function computeAGScore(row, tabKey) {
     // 3 models: pred_margin_04, pred_margin_09, pred_margin_10
     // positive margin = home team wins
     // pick is home if pick string contains home team's first word
+    // Agree = the model projects the PICKED side to COVER (not merely to win),
+    // matching the green/red colouring of the model lines on the card
     const pickStr = (row.pick || '').trim();
     const homeFirst = (row.home_team || '').split(' ')[0].toLowerCase();
     const pickIsHome = homeFirst.length > 1 && pickStr.toLowerCase().includes(homeFirst);
+    const lm = pickStr.match(/([+-]?\d+\.?\d*)$/);
+    const pickLine = lm ? parseFloat(lm[1]) : NaN;   // e.g. +7.5 for a dog, -3 for a fav
+    if (isNaN(pickLine)) return null;
     [row.pred_margin_04, row.pred_margin_09, row.pred_margin_10].forEach(m => {
       const v = parseFloat(m);
       if (isNaN(v)) return;
       total++;
-      if ((v > 0) === pickIsHome) agrees++;
+      const pickMargin = pickIsHome ? v : -v;          // model margin for the picked team
+      if (pickMargin + pickLine > 0) agrees++;          // covers the number
     });
   } else {
     const cols = MODEL_COLS[tabKey] || [];
@@ -928,10 +964,13 @@ async function loadRecords() {
     { id: 'sp', histFile: 'spreads_history',       resultCol: 'pick_result' },
   ];
 
+  const bbRows = [], potdRows = [];
   for (const cfg of configs) {
     const allRows = await fetchCSV(`${BASE}/data/${cfg.histFile}.csv`);
-    const cutoff = seasonStartStr();
-    const rows = (allRows || []).filter(r => (r.date || '') >= cutoff);   // this season only; empty -> dashes
+    const cutoff = recordCutoff();
+    const rows = (allRows || []).filter(r => (r.date || '') >= cutoff);   // since Brain v2 launch; empty -> dashes
+    bbRows.push(...rows.filter(r => isTrue(r.best_bet)).map(r => ({ res: (r[cfg.resultCol]||'').toUpperCase() })));
+    if (cfg.id === 'gt') potdRows.push(...rows.filter(r => isTrue(r.potd)).map(r => ({ res: (r.bet_result||'').toUpperCase() })));
 
     const all  = computeRecord(rows, cfg.resultCol);
     const top5 = computeRecord(rows, cfg.resultCol, 5);
@@ -945,6 +984,12 @@ async function loadRecords() {
     document.getElementById(`r-${id}-top1`).textContent     = fmtRec(top1.w, top1.l);
     document.getElementById(`r-${id}-top1-pct`).textContent = pct(top1.w, top1.l);
   }
+  const tally = arr => arr.reduce((a, x) => (x.res === 'W' ? a.w++ : x.res === 'L' ? a.l++ : 0, a), { w: 0, l: 0 });
+  const bb = tally(bbRows), pd = tally(potdRows);
+  document.getElementById('r-bb-all').textContent      = fmtRec(bb.w, bb.l);
+  document.getElementById('r-bb-all-pct').textContent  = pct(bb.w, bb.l);
+  document.getElementById('r-bb-potd').textContent     = fmtRec(pd.w, pd.l);
+  document.getElementById('r-bb-potd-pct').textContent = pct(pd.w, pd.l);
 }
 
 // ── CARD BUILDER ───────────────────────────────────────────────────────────
@@ -964,7 +1009,11 @@ function buildCards(rows, tabKey, day='today') {
   return `<div class="game-cards">${sorted.map((r, i) => buildCard(r, i, tabKey, day)).join('')}</div>`;
 }
 
-function buildCard(r, rank, tabKey, day='today') {
+function buildCard(r, rank, tabKey, day='today', showMarket=false) {
+  const mktLabel = { gt: 'Game Total', tt: 'Team Total', sp: 'Spread' }[tabKey] || '';
+  const tags = (isTrue(r.potd) ? '<span class="bb-tag potd">★ Pick of the Day</span>' : '') +
+               (isTrue(r.best_bet) && !isTrue(r.potd) ? '<span class="bb-tag best">Best Bet</span>' : '') +
+               (showMarket ? `<span class="bb-tag mkt">${mktLabel}</span>` : '');
   const ag = computeAGScore(r, tabKey);
   const agPct = agBarFill(ag);
   const edgeClass = edgeScoreClass(r.brain_score);
@@ -1116,6 +1165,7 @@ function buildCard(r, rank, tabKey, day='today') {
     };
     modelPredRows = `
       <div style="display:inline-flex;flex-direction:column;gap:2px;align-items:stretch;">
+        ${r.fair_home_margin !== undefined && !isNA(r.fair_home_margin) ? `<div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#f5c542;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">BRAIN</span>${fmtSpreadLine(r.fair_home_margin)}</div>` : ''}
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">XGB</span>${fmtSpreadLine(r.pred_margin_04)}</div>
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">ELO</span>${fmtSpreadLine(r.pred_margin_09)}</div>
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">AdjForm</span>${fmtSpreadLine(r.pred_margin_10)}</div>
@@ -1175,7 +1225,7 @@ function buildCard(r, rank, tabKey, day='today') {
   <div class="gc-head">
     <div class="gc-matchup">
       <div class="gc-rank" style="color:${!hasPick(r) ? '#707784' : rank===0 ? '#f5c542' : rank<5 ? '#f0a05a' : '#ffffff'};font-weight:${rank<5?'700':'500'}">${hasPick(r) ? '#'+(rank+1) : '·'}</div>
-      <div class="gc-teams">${matchup}</div>
+      <div class="gc-teams">${matchup}${tags}</div>
     </div>
     <div>${badge}</div>
   </div>
@@ -1387,8 +1437,8 @@ async function init() {
 
   // Restore day + tab from hash
   const saved = parseHash();
-  const validTabs = Object.keys(TABS);
-  const initTab = validTabs.includes(saved.tab) ? saved.tab : 'gt';
+  const validTabs = ['bb', ...Object.keys(TABS)];
+  const initTab = validTabs.includes(saved.tab) ? saved.tab : 'bb';
   const validDays = ['today', 'yesterday', 'tomorrow'];
   const initDay = validDays.includes(saved.day) ? saved.day : 'today';
 
@@ -1413,6 +1463,9 @@ async function loadDay(day) {
   // Update header date
   document.getElementById('run-date').textContent = fmtDateOrdinal(dateStr);
 
+  const bbPanel = document.getElementById('panel-bb');
+  bbPanel.innerHTML = `<div class="empty"><div class="icon">⟳</div><p>Loading…</p></div>`;
+  const dayRowsByTab = {};
   for (const [tabKey, cfg] of Object.entries(TABS)) {
     const panel = document.getElementById(`panel-${tabKey}`);
     panel.innerHTML = `<div class="empty"><div class="icon">⟳</div><p>Loading…</p></div>`;
@@ -1438,6 +1491,7 @@ async function loadDay(day) {
       }
     }
 
+    dayRowsByTab[tabKey] = rows || [];
     if (rows && rows.length) {
       document.getElementById(`ct-${tabKey}`).textContent = String(rows.length);
       panel.innerHTML = buildCards(rows, tabKey, day);
@@ -1447,6 +1501,31 @@ async function loadDay(day) {
       panel.innerHTML = `<div class="empty"><div class="icon">${day === 'tomorrow' ? '🔭' : '📭'}</div><p>${msg}</p></div>`;
     }
   }
+  buildBestBets(dayRowsByTab, day, dateStr);
+}
+
+// ── BEST BETS PANEL ───────────────────────────────────────────────────────
+// Rows flagged by the Brain: best_bet (score cutoffs) and potd (top game total)
+function buildBestBets(dayRowsByTab, day, dateStr) {
+  const panel = document.getElementById('panel-bb');
+  const items = [];
+  ['gt', 'sp', 'tt'].forEach(k => (dayRowsByTab[k] || []).forEach(r => {
+    if (hasPick(r) && (isTrue(r.best_bet) || isTrue(r.potd))) items.push({ r, k });
+  }));
+  // Scores are on different scales per market, so order by market (backtest hit rate:
+  // game totals ~65%, spreads ~63%, team totals ~58%), then by score within market
+  const mktOrder = { gt: 0, sp: 1, tt: 2 };
+  items.sort((a, b) => (isTrue(b.r.potd) - isTrue(a.r.potd)) || (mktOrder[a.k] - mktOrder[b.k]) ||
+                       ((parseFloat(b.r.brain_score) || 0) - (parseFloat(a.r.brain_score) || 0)));
+  document.getElementById('ct-bb').textContent = String(items.length);
+  const note = `<div class="bb-note">Best Bets = game totals score 6+, spreads score 3+, team totals score 6+ (one per game, not already a game-total bet). ` +
+               `Pick of the Day = highest-scoring game total. No fixed count: some days have more, some fewer.</div>`;
+  if (!items.length) {
+    const msg = day === 'yesterday' ? `No Best Bets recorded for ${dateStr}.` : `No Best Bets yet for ${dateStr}.`;
+    panel.innerHTML = note + `<div class="empty"><div class="icon">⭐</div><p>${msg}</p></div>`;
+    return;
+  }
+  panel.innerHTML = note + `<div class="game-cards">${items.map((it, i) => buildCard(it.r, i, it.k, day, true)).join('')}</div>`;
 }
 
 async function switchDay(day) {
@@ -1473,11 +1552,11 @@ document.querySelectorAll('.tab').forEach(t => {
 // Parse hash: supports legacy "#gt" or new "#today-gt" / "#tomorrow-sp"
 function parseHash() {
   const h = window.location.hash.replace('#', '');
-  if (!h) return { day: 'today', tab: 'gt' };
+  if (!h) return { day: 'today', tab: 'bb' };
   const parts = h.split('-');
   const days = ['today', 'yesterday', 'tomorrow'];
   if (days.includes(parts[0])) {
-    return { day: parts[0], tab: parts[1] || 'gt' };
+    return { day: parts[0], tab: parts[1] || 'bb' };
   }
   // Legacy: just a tab key
   return { day: 'today', tab: parts[0] };
