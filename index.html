@@ -1518,8 +1518,8 @@ function buildBestBets(dayRowsByTab, day, dateStr) {
   items.sort((a, b) => (isTrue(b.r.potd) - isTrue(a.r.potd)) || (mktOrder[a.k] - mktOrder[b.k]) ||
                        ((parseFloat(b.r.brain_score) || 0) - (parseFloat(a.r.brain_score) || 0)));
   document.getElementById('ct-bb').textContent = String(items.length);
-  const note = `<div class="bb-note">Best Bets = game totals score 6+, spreads score 3+, team totals score 6+ (one per game, not already a game-total bet). ` +
-               `Pick of the Day = highest-scoring game total. No fixed count: some days have more, some fewer.</div>`;
+  const note = `<div class="bb-note">Best Bets = the Brain's strongest plays, max 11 per day: game totals score 5+, spreads score 4+, team totals score 7+, ` +
+               `filled strongest-first (game totals, then spreads, then team totals). Pick of the Day = highest-scoring game total.</div>`;
   if (!items.length) {
     const msg = day === 'yesterday' ? `No Best Bets recorded for ${dateStr}.` : `No Best Bets yet for ${dateStr}.`;
     panel.innerHTML = note + `<div class="empty"><div class="icon">⭐</div><p>${msg}</p></div>`;
