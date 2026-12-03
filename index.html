@@ -1290,9 +1290,10 @@ function buildLineMoveHtml(gameId, tabKey, oddsHist, row) {
     const homeInit = teamInitials(row.home_team || '');
     const fmtSpread = v => {
       if (v === 0) return 'PK';
-      // positive = home favored by v, negative = away favored
-      const favInit = v < 0 ? homeInit : teamInitials(row.away_team || '');
-      return `${favInit} ${v > 0 ? '+' : ''}${v.toFixed(1)}`;
+      // v = HOME spread: negative = home favored by |v|, positive = away favored by v.
+      // Always show the favorite with a minus sign.
+      return v < 0 ? `${homeInit} ${v.toFixed(1)}`
+                   : `${teamInitials(row.away_team || '')} -${v.toFixed(1)}`;
     };
 
     if (move === 0) {
@@ -1301,15 +1302,32 @@ function buildLineMoveHtml(gameId, tabKey, oddsHist, row) {
     } else {
       // Two-line: "G.S. +1.5" newline "▸ G.S. -1.5"
       moveLabel = `${fmtSpread(firstV)}<br>→ ${fmtSpread(lastV)}`;
-      const pickHome = parseFloat(row.pred_margin_blend || 0) > 0;
-      const movedWithPick = (pickHome && move < 0) || (!pickHome && move > 0);
+      // Colour by the side actually PICKED (was: who the models think wins)
+      let movedWithPick;
+      if (row.move_agrees === 'with' || row.move_agrees === 'against') {
+        movedWithPick = row.move_agrees === 'with';
+      } else {
+        const homeFirst = (row.home_team || '').split(' ')[0].toLowerCase();
+        const pickHome = homeFirst.length > 1 && (row.pick || '').toLowerCase().startsWith(homeFirst);
+        movedWithPick = (pickHome && move < 0) || (!pickHome && move > 0);
+      }
       dirCls = movedWithPick ? 'lm-good' : 'lm-bad';
     }
   } else {
-    const firstV = parseFloat(first.market_total);
-    const lastV  = parseFloat(last.market_total);
-    if (isNaN(firstV) || isNaN(lastV)) return '';
-    const move = lastV - firstV;
+    // Use the Brain's own move: team totals = implied TEAM total move
+    // (half the total move -/+ half the spread move), not the game total's.
+    let move;
+    const brainMove = tabKey === 'tt' ? row.line_move_team : row.line_move_total;
+    if (brainMove !== undefined && brainMove !== '' && !isNaN(parseFloat(brainMove))) {
+      move = Math.round(parseFloat(brainMove) * 10) / 10;
+    } else if (tabKey === 'tt') {
+      return '';   // no team-level move available: show nothing rather than the game's
+    } else {
+      const firstV = parseFloat(first.market_total);
+      const lastV  = parseFloat(last.market_total);
+      if (isNaN(firstV) || isNaN(lastV)) return '';
+      move = lastV - firstV;
+    }
 
     if (move === 0) {
       moveLabel = 'flat';
