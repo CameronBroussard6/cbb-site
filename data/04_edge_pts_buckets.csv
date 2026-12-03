@@ -1,3 +1,4 @@
 edge_bucket,picks,wins,losses,pushes,win_pct,avg_edge_pts,avg_brain_score
-0-3 pts,20,10,10,0,50,1.71,1.7
-3-6 pts,10,7,3,0,70,4.15,3.84
+0-3 pts,66,34,32,0,51.5,1.47,1.47
+3-6 pts,22,14,8,0,63.6,4.16,3.95
+6-9 pts,5,3,2,0,60,6.92,4.48
