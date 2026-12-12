@@ -1,5 +1,5 @@
 label,picks,wins,losses,pushes,win_pct,avg_brain_score,avg_score_winners,avg_score_losers
-Top 1 per day,10,4,6,0,40,8.14,7.18,8.78
-Top 3 per day,30,18,12,0,60,7.31,7.14,7.57
-Top 5 per day,50,25,25,0,50,6.49,6.61,6.38
-Top 10 per day,100,51,49,0,51,5.21,5.24,5.17
+Top 1 per day,11,5,6,0,45.5,8.21,7.52,8.78
+Top 3 per day,33,20,13,0,60.6,7.22,7.15,7.32
+Top 5 per day,55,28,27,0,50.9,6.33,6.5,6.15
+Top 10 per day,105,54,51,0,51.4,5.18,5.26,5.1

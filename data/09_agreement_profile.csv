@@ -1,4 +1,4 @@
 agreement_profile,picks,wins,losses,pushes,win_pct,avg_brain_score,avg_edge_pts,avg_agree_bonus,avg_all3_bonus,avg_hit_bonus,avg_disagree_pen
-All 3 agree,183,92,87,4,51.4,2,2.07,2.8,1.5,0.6,0
-2 of 3 agree,133,54,77,2,41.2,2.74,3.23,0.92,0,0.6,0.5
-No strong agreement,43,15,26,2,36.6,2.18,2.42,1,0,0,0.95
+All 3 agree,186,93,89,4,51.1,2.01,2.07,2.8,1.5,0.6,0
+2 of 3 agree,134,54,78,2,40.9,2.75,3.24,0.92,0,0.6,0.5
+No strong agreement,44,16,26,2,38.1,2.19,2.42,1,0,0,0.93
