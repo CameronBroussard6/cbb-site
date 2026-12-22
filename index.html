@@ -613,7 +613,7 @@ main { padding: 14px; }
 <div class="records-wrap">
   <div class="records-header">
     <div class="records-header-line"></div>
-    <div class="records-header-label">Records · Since Dec 1 · Brain v2</div>
+    <div class="records-header-label">Records · Since Dec 1</div>
     <div class="records-header-line"></div>
   </div>
   <div class="records">
@@ -726,8 +726,8 @@ let oddsHistCache = null;
 let oddsHistByDate = {};
 
 const MODEL_COLS = {
-  gt: ['ridge_pred_total', 'recency_pred_total', 'from_team_pred_total', 'ensemble_pred_total', 'elo_sim_pred_total', 'xgb_elo_pred_total'],
-  tt: ['pred_team_total', 'recency_team_pred', 'elo_sim_team_pred'],
+  gt: ['season_pred_total', 'ridge_pred_total', 'recency_pred_total', 'from_team_pred_total', 'ensemble_pred_total', 'elo_sim_pred_total', 'xgb_elo_pred_total'],
+  tt: ['season_team_pred', 'pred_team_total', 'recency_team_pred', 'elo_sim_team_pred'],
   sp: ['model_spread_str'],
 };
 
@@ -839,7 +839,7 @@ function computeAGScore(row, tabKey) {
   let agrees = 0, total = 0;
 
   if (tabKey === 'sp') {
-    // 3 models: pred_margin_04, pred_margin_09, pred_margin_10
+    // models: season_pred_margin (drives the pick), pred_margin_04 / 09 / 10
     // positive margin = home team wins
     // pick is home if pick string contains home team's first word
     // Agree = the model projects the PICKED side to COVER (not merely to win),
@@ -850,7 +850,7 @@ function computeAGScore(row, tabKey) {
     const lm = pickStr.match(/([+-]?\d+\.?\d*)$/);
     const pickLine = lm ? parseFloat(lm[1]) : NaN;   // e.g. +7.5 for a dog, -3 for a fav
     if (isNaN(pickLine)) return null;
-    [row.pred_margin_04, row.pred_margin_09, row.pred_margin_10].forEach(m => {
+    [row.season_pred_margin, row.pred_margin_04, row.pred_margin_09, row.pred_margin_10].forEach(m => {
       const v = parseFloat(m);
       if (isNaN(v)) return;
       total++;
@@ -894,8 +894,9 @@ function agBarFill(score) {
 function edgeScoreClass(score) {
   const n = parseFloat(score);
   if (isNaN(n)) return '';
-  if (n >= 8) return 'es-high';
-  if (n >= 4) return 'es-med';
+  // score = points above a coin flip (3.5 = 53.5% estimated win chance = Best Bet)
+  if (n >= 4.5) return 'es-high';
+  if (n >= 3.5) return 'es-med';
   return 'es-low';
 }
 
@@ -970,7 +971,7 @@ async function loadRecords() {
     const cutoff = recordCutoff();
     const rows = (allRows || []).filter(r => (r.date || '') >= cutoff);   // since Brain v2 launch; empty -> dashes
     bbRows.push(...rows.filter(r => isTrue(r.best_bet)).map(r => ({ res: (r[cfg.resultCol]||'').toUpperCase() })));
-    if (cfg.id === 'gt') potdRows.push(...rows.filter(r => isTrue(r.potd)).map(r => ({ res: (r.bet_result||'').toUpperCase() })));
+    if (cfg.id !== 'tt') potdRows.push(...rows.filter(r => isTrue(r.potd)).map(r => ({ res: (r[cfg.resultCol]||'').toUpperCase() })));
 
     const all  = computeRecord(rows, cfg.resultCol);
     const top5 = computeRecord(rows, cfg.resultCol, 5);
@@ -1070,6 +1071,7 @@ function buildCard(r, rank, tabKey, day='today', showMarket=false) {
     const xgbElo   = fmt(r.xgb_elo_pred_total, 1);
     modelPredRows = `
       <div class="gc-pred-grid">
+        ${isNA(r.season_pred_total) ? '' : `<div class="gc-pred-cell"><span class="gc-pred-lbl" style="color:#f5c542;">RATINGS</span><span class="gc-pred-val ${pc(r.season_pred_total)}">${fmt(r.season_pred_total, 1)}</span></div>`}
         <div class="gc-pred-cell"><span class="gc-pred-lbl">RIDGE</span><span class="gc-pred-val ${pc(r.ridge_pred_total)}">${ridge}</span></div>
         <div class="gc-pred-cell"><span class="gc-pred-lbl">RECENCY</span><span class="gc-pred-val ${pc(r.recency_pred_total)}">${recency}</span></div>
         <div class="gc-pred-cell"><span class="gc-pred-lbl">TEAM</span><span class="gc-pred-val ${pc(r.from_team_pred_total)}">${teamFoc}</span></div>
@@ -1077,7 +1079,7 @@ function buildCard(r, rank, tabKey, day='today', showMarket=false) {
         <div class="gc-pred-cell"><span class="gc-pred-lbl">SIM</span><span class="gc-pred-val ${pc(r.elo_sim_pred_total)}">${eloSim}</span></div>
         <div class="gc-pred-cell"><span class="gc-pred-lbl">XGB</span><span class="gc-pred-val ${pc(r.xgb_elo_pred_total)}">${xgbElo}</span></div>
       </div>`;
-    const diff = parseFloat(r.ensemble_pred_total) - mkt;
+    const diff = isNA(r.win_prob) ? parseFloat(r.ensemble_pred_total) - mkt : parseFloat(r.model_edge_avg);
     edgePts = isNaN(diff) ? '—' : (diff >= 0 ? '+' : '') + diff.toFixed(1);
   } else if (tabKey === 'tt') {
     marketLine = fmt(r.market_team_total, 1);
@@ -1095,6 +1097,7 @@ function buildCard(r, rank, tabKey, day='today', showMarket=false) {
     const predSim     = fmt(r.elo_sim_team_pred, 1);
     modelPredRows = `
       <div style="display:inline-flex;flex-direction:column;gap:2px;align-items:stretch;">
+        ${isNA(r.season_team_pred) ? '' : `<div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#f5c542;text-transform:uppercase;letter-spacing:0.05em;min-width:52px;text-align:right;">RATINGS</span><span class="gc-market-val ${pc(r.season_team_pred)}">${fmt(r.season_team_pred, 1)}</span></div>`}
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:var(--muted2);text-transform:uppercase;letter-spacing:0.05em;min-width:52px;text-align:right;">RIDGE</span><span class="gc-market-val ${pc(r.pred_team_total)}">${predRidge}</span></div>
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:var(--muted2);text-transform:uppercase;letter-spacing:0.05em;min-width:52px;text-align:right;">RECENCY</span><span class="gc-market-val ${pc(r.recency_team_pred)}">${predRecency}</span></div>
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:var(--muted2);text-transform:uppercase;letter-spacing:0.05em;min-width:52px;text-align:right;">SIM</span><span class="gc-market-val ${pc(r.elo_sim_team_pred)}">${predSim}</span></div>
@@ -1166,6 +1169,7 @@ function buildCard(r, rank, tabKey, day='today', showMarket=false) {
     modelPredRows = `
       <div style="display:inline-flex;flex-direction:column;gap:2px;align-items:stretch;">
         ${r.fair_home_margin !== undefined && !isNA(r.fair_home_margin) ? `<div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#f5c542;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">BRAIN</span>${fmtSpreadLine(r.fair_home_margin)}</div>` : ''}
+        ${isNA(r.season_pred_margin) ? '' : `<div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#f5c542;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">RATINGS</span>${fmtSpreadLine(r.season_pred_margin)}</div>`}
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">XGB</span>${fmtSpreadLine(r.pred_margin_04)}</div>
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">ELO</span>${fmtSpreadLine(r.pred_margin_09)}</div>
         <div style="display:flex;gap:6px;align-items:baseline;"><span style="font-family:var(--mono);font-size:8px;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;min-width:62px;text-align:right;">AdjForm</span>${fmtSpreadLine(r.pred_margin_10)}</div>
@@ -1523,21 +1527,19 @@ async function loadDay(day) {
 }
 
 // ── BEST BETS PANEL ───────────────────────────────────────────────────────
-// Rows flagged by the Brain: best_bet (score cutoffs) and potd (top game total)
+// Rows flagged by the Brain: best_bet (estimated win chance) and potd (highest score)
 function buildBestBets(dayRowsByTab, day, dateStr) {
   const panel = document.getElementById('panel-bb');
   const items = [];
   ['gt', 'sp', 'tt'].forEach(k => (dayRowsByTab[k] || []).forEach(r => {
     if (hasPick(r) && (isTrue(r.best_bet) || isTrue(r.potd))) items.push({ r, k });
   }));
-  // Scores are on different scales per market, so order by market (backtest hit rate:
-  // game totals ~65%, spreads ~63%, team totals ~58%), then by score within market
-  const mktOrder = { gt: 0, sp: 1, tt: 2 };
-  items.sort((a, b) => (isTrue(b.r.potd) - isTrue(a.r.potd)) || (mktOrder[a.k] - mktOrder[b.k]) ||
+  // Score = points above a coin flip, the same scale in every market
+  items.sort((a, b) => (isTrue(b.r.potd) - isTrue(a.r.potd)) ||
                        ((parseFloat(b.r.brain_score) || 0) - (parseFloat(a.r.brain_score) || 0)));
   document.getElementById('ct-bb').textContent = String(items.length);
-  const note = `<div class="bb-note">Best Bets = the Brain's strongest plays, max 11 per day: game totals score 5+, spreads score 4+, team totals score 7+, ` +
-               `filled strongest-first (game totals, then spreads, then team totals). Pick of the Day = highest-scoring game total.</div>`;
+  const note = `<div class="bb-note">Best Bets = game totals and spreads with an estimated win chance of 53.5% or better, strongest first, max 11 per day. ` +
+               `The score is points above a coin flip: 4.0 means about 54%. Pick of the Day = the highest score. Picks lock at tip-off.</div>`;
   if (!items.length) {
     const msg = day === 'yesterday' ? `No Best Bets recorded for ${dateStr}.` : `No Best Bets yet for ${dateStr}.`;
     panel.innerHTML = note + `<div class="empty"><div class="icon">⭐</div><p>${msg}</p></div>`;
