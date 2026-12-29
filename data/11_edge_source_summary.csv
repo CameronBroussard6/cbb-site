@@ -1,9 +1,9 @@
 metric,value
-avg_edge_04,6.02
-avg_edge_09,8.94
+avg_edge_04,6.06
+avg_edge_09,8.96
 avg_edge_10,9.11
-avg_edge_blend,6.92
-avg_pred_04,9.32
-avg_pred_09,15.2
-avg_pred_10,13.93
-avg_pred_blend,12.51
+avg_edge_blend,6.91
+avg_pred_04,9.39
+avg_pred_09,15.29
+avg_pred_10,14.08
+avg_pred_blend,12.63
