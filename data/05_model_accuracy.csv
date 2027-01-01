@@ -1,7 +1,7 @@
 model,avg_abs_error
-ridge_mae,13.6
-from_team_mae,13.63
-ensemble_mae,13.84
-recency_mae,15
-elo_sim_mae,15.18
-xgb_elo_mae,15.46
+ridge_mae,13.65
+from_team_mae,13.66
+ensemble_mae,13.89
+recency_mae,15.03
+elo_sim_mae,15.17
+xgb_elo_mae,15.44
